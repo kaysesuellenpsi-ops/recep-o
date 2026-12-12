@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayse Suellen · Psicóloga Clínica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* As cores abaixo são só o padrão: a planilha (aba "Site", seção 7) sobrescreve todas. */
+:root{
+ --fundo-pagina:#ffcba4;
+ --fundo-abordagem:var(--fundo-pagina);
+ --fundo-servicos:#f4d8be;
+ --fundo-sobre-faq:var(--fundo-pagina);
+ --texto-abordagem:#7e3034;
+ --texto-publicos:#7e3034;
+ --texto-sobre:#7e3034;
+ --texto-faq:#7e3034;
+ --quadro-1-fundo:transparent; --quadro-1-letras:#7e3034; --quadro-1-borda:#7e3034;
+ --faq-perguntas:#7e3034; --faq-letras:#7e3034;
+ --quadro-servicos-fundo:#fffff0; --quadro-servicos-letras:#7e3034; --quadro-servicos-borda:#7e3034;
+ --quadro-2-fundo:#ffffff;     --quadro-2-letras:#7e3034; --quadro-2-borda:#7e3034;
+ --quadro-3-fundo:#ffffff;     --quadro-3-letras:#7e3034; --quadro-3-borda:#7e3034;
+ --topo-escuro:#7e3034; --hero-letras:#ffffff;
+ --menu-fundo:#eeddc9; --menu-letras:#7e3034;
+ --rodape-fundo:#8f6a56; --rodape-letras:#ffffff;
+ --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:var(--sans);background:#1d241c;color:#fff;line-height:1.7;overflow-x:hidden}
+
+/* ===== Primeira página ===== */
+.bg{position:fixed;left:0;right:0;top:-15vh;height:130vh;z-index:0;background-position:center;background-size:cover;background-repeat:no-repeat;will-change:transform}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.45))}
+.hero{position:relative;z-index:1;height:260vh}
+.flutuante{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 1.5rem calc(100vh / 6 - 3rem);transition:opacity 0.001s}
+.flutuante h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.2;max-width:22ch;color:var(--hero-letras);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.flutuante p{margin-top:1.6rem;font-size:.85rem;font-weight:500;color:var(--hero-letras);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+
+/* ===== Topo: logo + menu ===== */
+.topo{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding:1rem 1.3rem;min-height:4.8rem;transition:background 0.001s}
+.topo img{height:84px;width:auto;max-width:70vw;display:block;position:absolute;left:50%;top:.4rem;transform:translateX(-50%);transition:left 0.001s ease,top 0.001s ease,height 0.001s ease,transform 0.001s ease,filter 0.001s}
+.topo img:not([src]){display:none}
+.topo.min img{left:1.3rem;top:1rem;height:44px;transform:none}
+.topo.escuro{background:color-mix(in srgb,var(--fundo-pagina) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topo.escuro img{filter:brightness(0) opacity(.8)}
+.topo.escuro .menu-btn span{background:var(--topo-escuro);box-shadow:none}
+.menu-btn[aria-expanded=true] span{background:var(--menu-letras)!important;box-shadow:none}
+.menu-btn{background:none;border:0;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px}
+.menu-btn span{display:block;height:2px;background:#fff;border-radius:2px;box-shadow:0 1px 6px rgba(0,0,0,.5);transition:transform 0.001s,opacity 0.001s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ===== Painel do menu ("Nesta página", "Já sou cliente" e "Quero me tornar cliente") ===== */
+.menu{position:fixed;top:0;right:0;z-index:15;width:min(320px,85vw);height:100vh;background:var(--menu-fundo);color:var(--menu-letras);padding:6.5rem 1.8rem 2rem;transform:translateX(100%);transition:transform 0.001s;box-shadow:-8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:.85rem;overflow-y:auto}
+.menu.aberto{transform:none}
+.menu-item{width:100%;display:flex;align-items:center;gap:.85rem;padding:.95rem 1.05rem;border-radius:14px;border:1px solid color-mix(in srgb,var(--menu-letras) 32%,transparent);background:transparent;color:inherit;text-decoration:none;cursor:pointer;text-align:left;transition:background 0.001s,transform 0.001s}
+.menu-item:hover{background:color-mix(in srgb,var(--menu-letras) 8%,transparent);transform:translateY(-1px)}
+.menu-item-icone{flex:0 0 34px;width:34px;height:34px;border-radius:999px;border:1px solid color-mix(in srgb,var(--menu-letras) 45%,transparent);display:flex;align-items:center;justify-content:center}
+.menu-item-icone svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-item-titulo{font-family:var(--serif);font-size:1.45rem;line-height:1.15;flex:1}
+.menu-item-seta{font-size:1.1rem;opacity:.75;transition:transform 0.001s}
+.menu-item[aria-expanded=true] .menu-item-seta{transform:rotate(180deg)}
+
+.menu-sublinks{display:none;flex-direction:column;padding:.2rem 0 .4rem 1rem;border-left:1px solid color-mix(in srgb,var(--menu-letras) 25%,transparent);margin-left:1.05rem}
+.menu-sublinks.aberto{display:flex}
+.menu-sublinks a{display:block;font-family:var(--serif);font-size:1.35rem;color:inherit;text-decoration:none;padding:.45rem 0;border-bottom:1px solid color-mix(in srgb,var(--menu-letras) 18%,transparent);opacity:.9}
+.menu-sublinks a:hover{opacity:1;padding-left:.25rem}
+
+/* ===== Seções: texto direto sobre os 3 fundos ===== */
+.parte{position:relative;z-index:2;padding:clamp(4rem,10vw,7rem) 1.5rem;background:var(--fundo-pagina)}
+.parte--abordagem{background:var(--fundo-abordagem);color:var(--texto-abordagem)}
+.parte--servicos{background:var(--fundo-servicos);color:var(--texto-publicos)}
+.bloco-sobre-faq{position:relative;z-index:2;background:var(--fundo-sobre-faq)}
+.bloco-sobre-faq .parte{background:transparent}
+.bloco-sobre-faq #sobre{color:var(--texto-sobre)}
+.bloco-sobre-faq #faq{color:var(--texto-faq)}
+.parte .miolo{max-width:760px;margin:0 auto}
+.parte h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin-bottom:1.8rem}
+
+/* Formatação única para todo texto corrido (inclusive o que vem da planilha) */
+.parte p,.parte em{font-family:var(--sans);font-size:1rem;font-weight:400;line-height:1.75;max-width:62ch}
+.parte p{margin-bottom:1.2rem}
+.parte h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem;line-height:1.2}
+
+/* ===== 3 quadros na Abordagem (Presença, Encontro, Possibilidades) ===== */
+.tres-quadros{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.quadro-pilar{border-radius:16px;padding:1.4rem;background:var(--quadro-1-fundo);color:var(--quadro-1-letras);border:1px solid var(--quadro-1-borda)}
+.quadro-pilar p{margin:.4rem 0 0}
+
+/* ===== Quadro principal do tópico "Como posso te acompanhar?" ===== */
+.quadro-servicos{border-radius:22px;padding:clamp(1.6rem,4vw,2.6rem);margin-bottom:3rem;background:var(--quadro-servicos-fundo,#fffff0);color:var(--quadro-servicos-letras);border:1px solid var(--quadro-servicos-borda)}
+.quadro-servicos .sub-modalidade{font-weight:500;margin:1.4rem 0 1rem}
+.quadro-servicos .cards{margin:0}
+
+/* ===== Quadros de atendimento (links do WhatsApp) ===== */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:2rem 0 3rem}
+.card{display:block;text-decoration:none;border-radius:12px;padding:1rem;transition:transform 0.001s,box-shadow 0.001s}
+.card h3{font-size:1.25rem}
+.card p{margin:.3rem 0 0;font-size:.95rem}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.quadro-2{background:var(--quadro-2-fundo);color:var(--quadro-2-letras);border:1px solid var(--quadro-2-borda)}
+.quadro-3{background:var(--quadro-3-fundo);color:var(--quadro-3-letras);border:1px solid var(--quadro-3-borda)}
+
+/* ===== Públicos: fora de quadros, só linhas separando ===== */
+.rotulo{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:1rem}
+.publico{padding:1.6rem 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.publico em{display:block;margin:.2rem 0 .7rem;opacity:.85}
+.publico p{margin:0}
+
+/* ===== Carrossel do Sobre mim (largura total da coluna, altura segue a proporção da foto) ===== */
+.sobre-galeria{width:100%;max-width:none;margin:0 0 1.8rem;display:none}
+.sobre-galeria.visivel{display:block}
+.carrossel-sobre{position:relative;width:100%;aspect-ratio:4/5;max-height:85vh;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.22);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.carrossel-sobre img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;-webkit-user-drag:none;pointer-events:none}
+.metade-btn{position:absolute;top:0;bottom:0;width:50%;background:transparent;border:0;cursor:pointer;padding:0;z-index:2}
+.metade-esq{left:0}
+.metade-dir{right:0}
+.sobre-galeria:not(.multiplo) .metade-btn{display:none}
+.indicadores{position:absolute;left:50%;bottom:.75rem;transform:translateX(-50%);display:flex;gap:.4rem;z-index:3;pointer-events:none}
+.sobre-galeria:not(.multiplo) .indicadores{display:none}
+.indicador{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.55);transition:transform 0.001s,background 0.001s}
+.indicador.ativo{background:#fff;transform:scale(1.25)}
+
+.controles-sobre{display:none;align-items:center;gap:.75rem;margin-top:.65rem}
+.sobre-galeria.multiplo .controles-sobre{display:flex}
+.btn-pausar-sobre{flex:0 0 auto;width:34px;height:34px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.001s,transform 0.001s}
+.btn-pausar-sobre:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn-pausar-sobre:active{transform:scale(.95)}
+.btn-pausar-sobre svg{width:14px;height:14px;fill:currentColor;stroke:none;display:block}
+.barra-progresso-wrap{flex:1;height:4px;border-radius:999px;background:color-mix(in srgb,currentColor 20%,transparent);overflow:hidden}
+.barra-progresso{height:100%;width:0%;background:currentColor;border-radius:999px;transition:none}
+
+/* ===== Perguntas frequentes (subtópicos como ícones clicáveis com texto dentro) ===== */
+.faq-lista{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.faq-card{border-radius:16px;background:var(--quadro-1-fundo);color:var(--faq-perguntas);border:1px solid var(--quadro-1-borda);overflow:hidden;transition:box-shadow 0.001s,transform 0.001s}
+.faq-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.faq-gatilho{width:100%;background:transparent;border:0;color:var(--faq-perguntas);cursor:pointer;display:flex;align-items:center;gap:.9rem;padding:1.05rem 1.2rem;text-align:left}
+.faq-icone-badge{flex:0 0 38px;width:38px;height:38px;border-radius:999px;border:1px solid var(--faq-perguntas);display:flex;align-items:center;justify-content:center;transition:transform 0.001s,background 0.001s,color 0.001s}
+.faq-icone-badge svg{width:18px;height:18px;stroke:var(--faq-perguntas);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.faq-pergunta{font-family:var(--serif);font-style:normal;font-size:1.4rem;line-height:1.25;flex:1;color:var(--faq-perguntas)}
+.faq-seta{flex:0 0 auto;font-size:1.2rem;line-height:1;transition:transform 0.001s;opacity:.8;color:var(--faq-perguntas)}
+.faq-card.aberto .faq-icone-badge{background:var(--faq-perguntas)}
+.faq-card.aberto .faq-icone-badge svg{stroke:var(--fundo-sobre-faq)}
+.faq-card.aberto .faq-seta{transform:rotate(45deg)}
+.faq-conteudo{display:none;padding:0 1.2rem 1.15rem 3.95rem;color:var(--faq-letras)}
+.faq-card.aberto .faq-conteudo{display:block}
+.faq-conteudo p{margin:0;max-width:none;color:var(--faq-letras)}
+
+/* ===== Final da página (WhatsApp, Instagram, Parcerias, Online, Presencial) ===== */
+.rodape-contato{position:relative;z-index:2;padding:clamp(3.5rem,8vw,5.5rem) 1.5rem;background:var(--rodape-fundo);color:var(--rodape-letras)}
+.rodape-contato .miolo{max-width:920px;margin:0 auto}
+.contato-linha{display:grid;grid-template-columns:150px 1fr auto;align-items:start;gap:1.5rem;padding:1.85rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 26%,transparent);text-decoration:none;color:inherit;transition:opacity 0.001s}
+.contato-linha:first-child{padding-top:.4rem}
+.contato-linha:hover{opacity:.88}
+.contato-rotulo{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.76rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.82;padding-top:.32rem}
+.contato-rotulo svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.contato-valor-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+.contato-valor{font-family:var(--sans);font-size:clamp(1.1rem,2.3vw,1.42rem);font-weight:400;line-height:1.45;color:inherit}
+.contato-sublink{display:inline-block;font-family:var(--sans);font-size:.86rem;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:4px;padding-top:.15rem}
+.contato-sublink:hover{opacity:1}
+.contato-seta{font-size:1.05rem;line-height:1;opacity:.82;padding-top:.35rem;transition:transform 0.001s}
+.contato-linha:hover .contato-seta{transform:translate(3px,-3px)}
+
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:760px){
+ .tres-quadros{grid-template-columns:1fr}
+ .contato-linha{grid-template-columns:1fr auto;gap:.45rem 1rem;padding:1.45rem 0}
+ .contato-rotulo{grid-column:1 / 2;padding-top:0}
+ .contato-seta{grid-column:2 / 3;grid-row:1 / 2;padding-top:0}
+ .contato-valor-wrap{grid-column:1 / -1}
+}
+@media(max-width:600px){.parte{padding:4rem 1.1rem}.quadro-servicos{padding:1.35rem 1.1rem;border-radius:18px}.cards{grid-template-columns:1fr}.card{padding:.85rem}.card h3{font-size:1.1rem}.card p{font-size:.88rem}.faq-conteudo{padding:0 1rem 1.05rem 1.1rem}.faq-pergunta{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.bg{transform:none!important}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="topo" id="topo">
+  <img id="logoTopo" alt="Kayse Suellen | Psicóloga">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<nav class="menu" id="menu" aria-label="Menu principal">
+  <button type="button" class="menu-item" id="btnNestaPagina" aria-expanded="false" aria-controls="sublinksPagina">
+    <span class="menu-item-icone" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    </span>
+    <span class="menu-item-titulo">Nesta página</span>
+    <span class="menu-item-seta" aria-hidden="true">▾</span>
+  </button>
+  <div class="menu-sublinks" id="sublinksPagina">
+    <a href="#abordagem">Abordagem</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre mim</a>
+    <a href="#faq">Perguntas frequentes</a>
+    <a href="#contato">Contato</a>
+  </div>
+
+  <a class="menu-item" id="linkJaSouCliente" href="#" target="_blank" rel="noopener">
+    <span class="menu-item-icone" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </span>
+    <span class="menu-item-titulo">Já sou cliente</span>
+    <span class="menu-item-seta" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="menu-item" id="linkQueroMeTornarCliente" href="#" target="_blank" rel="noopener">
+    <span class="menu-item-icone" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+    </span>
+    <span class="menu-item-titulo">Quero me tornar cliente</span>
+    <span class="menu-item-seta" aria-hidden="true">↗</span>
+  </a>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="flutuante" id="flutuante">
+    <h1 data-key="hero_frase">É no encontro, quando podemos existir e ser com mais calma, que algo em nós encontra espaço para se transformar</h1>
+    <p data-key="hero_assinatura">Kayse Suellen, Psicóloga Clínica</p>
+  </div>
+</header>
+
+<!-- FUNDO 1: ABORDAGEM ("Um olhar para a experiência") -->
+<section class="parte parte--abordagem" id="abordagem">
+  <div class="miolo">
+    <h2 data-key="abordagem_titulo">Um olhar para<br>a experiência</h2>
+    <p data-key="abordagem_texto1">Meu trabalho tem como base a Gestalt-terapia e parte do interesse em conhecer o ser humano em sua singularidade, considerando suas experiências, relações e a maneira como se constrói no mundo.</p>
+    <p data-key="abordagem_texto2">Na psicoterapia, valorizo o encontro, a escuta e a possibilidade de construir, junto com cada pessoa, um espaço onde suas experiências possam ser olhadas com mais atenção e cuidado.</p>
+
+    <!-- 3 QUADROS: Presença, Encontro e Possibilidades -->
+    <div class="tres-quadros">
+      <div class="quadro-pilar"><h3 data-key="pilar1_titulo">Presença</h3><p data-key="pilar1_texto">Olhar para a experiência vivida.</p></div>
+      <div class="quadro-pilar"><h3 data-key="pilar2_titulo">Encontro</h3><p data-key="pilar2_texto">Construir na relação.</p></div>
+      <div class="quadro-pilar"><h3 data-key="pilar3_titulo">Possibilidades</h3><p data-key="pilar3_texto">Reconhecer novos caminhos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDO 2: SERVIÇOS ("Como posso te acompanhar?" até Idosos) -->
+<section class="parte parte--servicos" id="servicos">
+  <div class="miolo">
+    <!-- QUADRO: Como posso te acompanhar? -->
+    <div class="quadro-servicos">
+      <h2 data-key="servicos_titulo">Como posso<br>te acompanhar?</h2>
+      <p data-key="servicos_intro">Serviço de psicoterapia individual, construído a partir das experiências e necessidades de cada pessoa.</p>
+      <p class="sub-modalidade" data-key="servicos_modalidade">Escolha sua modalidade:</p>
+
+      <div class="cards">
+        <!-- Atendimento on-line (link do WhatsApp) -->
+        <a class="card quadro-2" id="cardOnline" href="#" target="_blank" rel="noopener"><h3 data-key="online_titulo">Atendimento on-line</h3><p data-key="online_texto">Para acompanhar você de onde estiver.</p></a>
+        <!-- Atendimento presencial (link do WhatsApp) -->
+        <a class="card quadro-3" id="cardPresencial" href="#" target="_blank" rel="noopener"><h3 data-key="presencial_titulo">Atendimento presencial</h3><p data-key="presencial_texto">Belém/PA.</p></a>
+      </div>
+    </div>
+
+    <div class="rotulo">Atendimento para</div>
+    <div class="publico"><h3 data-key="jovens_titulo">Jovens adultos</h3><em data-key="jovens_sub">Entre escolhas e descobertas.</em><p data-key="jovens_texto">Para quem está construindo caminhos, lidando com expectativas e tentando compreender quem é e o que deseja para a própria vida.</p></div>
+    <div class="publico"><h3 data-key="adultos_titulo">Adultos</h3><em data-key="adultos_sub">Entre o que você sustenta e o que precisa de cuidado.</em><p data-key="adultos_texto">Para quem vive as exigências do cotidiano, atravessa mudanças ou deseja olhar com mais atenção para suas relações, sentimentos e escolhas.</p></div>
+    <div class="publico"><h3 data-key="idosos_titulo">Idosos</h3><em data-key="idosos_sub">Uma história que continua em movimento.</em><p data-key="idosos_texto">Para quem deseja acolher as experiências do envelhecimento, refletir sobre sua trajetória e reconhecer novas possibilidades de viver e se relacionar.</p></div>
+  </div>
+</section>
+
+<!-- FUNDO 3: SOBRE MIM + PERGUNTAS FREQUENTES (mesmo fundo) -->
+<div class="bloco-sobre-faq">
+  <!-- SOBRE MIM -->
+  <section class="parte" id="sobre">
+    <div class="miolo">
+      <h2 data-key="sobre_titulo">Sobre mim</h2>
+
+      <div class="sobre-galeria" id="sobreGaleria">
+        <div class="carrossel-sobre" id="carrosselSobre" aria-label="Galeria de fotos do Sobre mim">
+          <img id="fotoSobre" alt="Kayse Suellen" loading="lazy">
+          <button type="button" class="metade-btn metade-esq" id="btnFotoAnterior" aria-label="Foto anterior"></button>
+          <button type="button" class="metade-btn metade-dir" id="btnFotoProxima" aria-label="Próxima foto"></button>
+          <div class="indicadores" id="indicadoresSobre" aria-hidden="true"></div>
+        </div>
+        <div class="controles-sobre">
+          <button type="button" class="btn-pausar-sobre" id="btnPausarSobre" aria-label="Pausar passagem automática" aria-pressed="false">
+            <svg id="iconePausarSobre" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1"/>
+              <rect x="14" y="4" width="4" height="16" rx="1"/>
+            </svg>
+          </button>
+          <div class="barra-progresso-wrap" aria-hidden="true">
+            <div class="barra-progresso" id="barraProgressoSobre"></div>
+          </div>
+        </div>
+      </div>
+
+      <p data-key="sobre_texto1">Minha aproximação com a Psicologia nasceu do interesse pelo ser humano em sua singularidade e pelas diferentes formas de existir. Acredito na psicoterapia como um encontro genuíno, construído com presença, respeito e diálogo. Um espaço de acolhimento e segurança para ser, olhar para si e descobrir novas formas de estar no mundo.</p>
+      <p data-key="sobre_texto2">Na Gestalt-terapia, encontrei um olhar que respeita a história e o processo de cada pessoa. A leitura, a arte e o contato com os animais fazem parte da minha maneira de observar sensibilidades e perceber possibilidades.</p>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section class="parte" id="faq">
+    <div class="miolo">
+      <h2 data-key="faq_titulo">Perguntas frequentes</h2>
+
+      <div class="faq-lista">
+        <div class="faq-card">
+          <button type="button" class="faq-gatilho" aria-expanded="false">
+            <span class="faq-icone-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span class="faq-pergunta" data-key="faq1_pergunta">O que esperar do primeiro encontro?</span>
+            <span class="faq-seta" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-conteudo">
+            <p data-key="faq1_resposta">Você pode esperar um espaço para nos conhecermos, falar sobre o que te trouxe até aqui e tirar dúvidas sobre o processo terapêutico. Não é necessário chegar com tudo definido.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-gatilho" aria-expanded="false">
+            <span class="faq-icone-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            </span>
+            <span class="faq-pergunta" data-key="faq2_pergunta">Como posso conhecer melhor o seu trabalho antes de iniciar?</span>
+            <span class="faq-seta" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-conteudo">
+            <p data-key="faq2_resposta">Você pode entrar em contato para tirar dúvidas, conhecer melhor a proposta de psicoterapia e compreender como funciona o acompanhamento.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-gatilho" aria-expanded="false">
+            <span class="faq-icone-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="faq-pergunta" data-key="faq3_pergunta">Quanto tempo dura o processo terapêutico?</span>
+            <span class="faq-seta" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-conteudo">
+            <p data-key="faq3_resposta">Cada processo é singular. A duração e a frequência dos atendimentos são construídas considerando as necessidades de cada pessoa.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-gatilho" aria-expanded="false">
+            <span class="faq-icone-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+            </span>
+            <span class="faq-pergunta" data-key="faq4_pergunta">Posso falar sobre qualquer assunto na sessão?</span>
+            <span class="faq-seta" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-conteudo">
+            <p data-key="faq4_resposta">Sim. A psicoterapia é um espaço de escuta e acolhimento. Você pode trazer assuntos que considere importantes, difíceis ou que ainda não consiga compreender completamente.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-gatilho" aria-expanded="false">
+            <span class="faq-icone-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="faq-pergunta" data-key="faq5_pergunta">Os atendimentos são on-line ou presenciais?</span>
+            <span class="faq-seta" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-conteudo">
+            <p data-key="faq5_resposta">Os atendimentos são realizados nas modalidades on-line para todo o Brasil e presencial em Belém/PA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FINAL DA PÁGINA: WHATSAPP, INSTAGRAM, PARCERIAS, ONLINE, PRESENCIAL -->
+<footer class="rodape-contato" id="contato">
+  <div class="miolo">
+    <a class="contato-linha" id="rodapeWhatsappLink" href="#" target="_blank" rel="noopener">
+      <span class="contato-rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WHATSAPP
+      </span>
+      <div class="contato-valor-wrap">
+        <span class="contato-valor" data-key="rodape_whatsapp_texto">(91) 98536-6779</span>
+      </div>
+      <span class="contato-seta" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="contato-linha" id="rodapeInstagramLink" href="https://instagram.com/" target="_blank" rel="noopener">
+      <span class="contato-rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        INSTAGRAM
+      </span>
+      <div class="contato-valor-wrap">
+        <span class="contato-valor" data-key="rodape_instagram_texto">@kaysesuellen.psi</span>
+      </div>
+      <span class="contato-seta" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="contato-linha" id="rodapeParceriasLink" href="#" target="_blank" rel="noopener">
+      <span class="contato-rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        PARCERIAS
+      </span>
+      <div class="contato-valor-wrap">
+        <span class="contato-valor" data-key="rodape_parcerias_texto">Palestras e projetos profissionais</span>
+      </div>
+      <span class="contato-seta" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="contato-linha" id="rodapeOnlineLink" href="#" target="_blank" rel="noopener">
+      <span class="contato-rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        ONLINE
+      </span>
+      <div class="contato-valor-wrap">
+        <span class="contato-valor" data-key="rodape_online_texto">Atendimento por videochamada, de onde você estiver</span>
+      </div>
+      <span class="contato-seta" aria-hidden="true">↗</span>
+    </a>
+
+    <div class="contato-linha" id="rodapePresencialLinha" role="link" tabindex="0">
+      <span class="contato-rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        PRESENCIAL
+      </span>
+      <div class="contato-valor-wrap">
+        <span class="contato-valor" data-key="rodape_presencial_texto">Belém/PA</span>
+        <a class="contato-sublink" id="rodapeMapsLink" href="https://maps.google.com/?q=Belém,PA" target="_blank" rel="noopener" data-key="rodape_maps_texto">Abrir no Google Maps</a>
+      </div>
+      <span class="contato-seta" aria-hidden="true">↗</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var URL_WEB_APP_GS = 'https://script.google.com/macros/s/AKfycbyxGyW8dyhfqZ0joaSloF8fH4NHkRAPyvM48wv4UZb4fO98uAQMxL_7_MUj_oVMuhT3/exec';
+var CHAVE_CACHE_LOCAL = 'site_psicologia_estado_v1';
+
+var PALETA_PT = {"vermelho":"red","vermelho-escuro":"darkred","vermelho-claro":"lightcoral","vermelho-tijolo":"firebrick","escarlate":"crimson","carmesim":"crimson","rosa":"pink","rosa-claro":"lightpink","rosa-choque":"deeppink","rosa-escuro":"hotpink","rosa-pálido":"palevioletred","rosa-palido":"palevioletred","magenta":"magenta","fúcsia":"fuchsia","fucsia":"fuchsia","laranja":"orange","laranja-escuro":"darkorange","coral":"coral","salmão":"salmon","salmao":"salmon","salmão-claro":"lightsalmon","salmao-claro":"lightsalmon","tomate":"tomato","pêssego":"peachpuff","damasco":"bisque","amarelo":"yellow","amarelo-ouro":"gold","ouro":"gold","amarelo-claro":"lightyellow","mostarda":"goldenrod","creme":"cornsilk","marfim":"ivory","verde":"green","verde-claro":"lightgreen","verde-escuro":"darkgreen","verde-lima":"lime","verde-limão":"greenyellow","verde-limao":"greenyellow","verde-oliva":"olive","oliva":"olive","verde-musgo":"olivedrab","verde-floresta":"forestgreen","verde-mar":"seagreen","verde-água":"aquamarine","verde-agua":"aquamarine","menta":"mediumspringgreen","esmeralda":"mediumseagreen","jade":"mediumseagreen","turquesa":"turquoise","azul":"blue","azul-claro":"lightblue","azul-escuro":"darkblue","azul-marinho":"navy","marinho":"navy","azul-celeste":"skyblue","azul-petróleo":"teal","azul-petroleo":"teal","azul-aço":"steelblue","azul-aco":"steelblue","azul-royal":"royalblue","ciano":"cyan","água":"aqua","agua":"aqua","índigo":"indigo","indigo":"indigo","roxo":"purple","violeta":"violet","lilás":"plum","lilas":"plum","lavanda":"lavender","ameixa":"plum","berinjela":"indigo","uva":"darkviolet","malva":"mediumpurple","marrom":"brown","marrom-claro":"burlywood","marrom-escuro":"saddlebrown","chocolate":"chocolate","caramelo":"peru","canela":"sienna","terracota":"sienna","areia":"wheat","bege":"beige","cinza":"gray","cinza-claro":"lightgray","cinza-escuro":"dimgray","prata":"silver","grafite":"dimgray","chumbo":"slategray","preto":"black","branco":"white","neve":"snow","gelo":"aliceblue","creme-claro":"ivory","vinho":"maroon","bordô":"maroon","bordo":"maroon"};
+
+var PALETA_SEM_HIFEN = {};
+Object.keys(PALETA_PT).forEach(function(k){ PALETA_SEM_HIFEN[k.replace(/-/g,'')] = PALETA_PT[k]; });
+
+var MAPA_CORES = {
+ cor_fundo_pagina:'--fundo-pagina',
+ cor_fundo_abordagem:'--fundo-abordagem',
+ cor_fundo_servicos:'--fundo-servicos',
+ cor_fundo_sobre_faq:'--fundo-sobre-faq',
+ cor_texto_abordagem:'--texto-abordagem',
+ cor_texto_publicos:'--texto-publicos',
+ cor_texto_sobre:'--texto-sobre',
+ cor_texto_faq:'--texto-faq',
+ cor_pilares_fundo:'--quadro-1-fundo',cor_pilares_letras:'--quadro-1-letras',cor_pilares_borda:'--quadro-1-borda',
+ cor_faq_perguntas:'--faq-perguntas',
+ cor_faq_letras:'--faq-letras',
+ cor_servicos_fundo:'--quadro-servicos-fundo',cor_servicos_letras:'--quadro-servicos-letras',cor_servicos_borda:'--quadro-servicos-borda',
+ cor_online_fundo:'--quadro-2-fundo',cor_online_letras:'--quadro-2-letras',cor_online_borda:'--quadro-2-borda',
+ cor_presencial_fundo:'--quadro-3-fundo',cor_presencial_letras:'--quadro-3-letras',cor_presencial_borda:'--quadro-3-borda',
+ cor_hero_letras:'--hero-letras',cor_menu_fundo:'--menu-fundo',
+ cor_menu_letras:'--menu-letras',cor_topo_escuro:'--topo-escuro',
+ cor_rodape_fundo:'--rodape-fundo',cor_rodape_letras:'--rodape-letras'
+};
+
+function resolverCor(v){
+ if(!v)return null;
+ var s=String(v).trim(), k=s.toLowerCase().replace(/\s+/g,'-');
+ if(PALETA_PT[k])return PALETA_PT[k];
+ if(PALETA_SEM_HIFEN[k.replace(/-/g,'')])return PALETA_SEM_HIFEN[k.replace(/-/g,'')];
+ var t=document.createElement('span');t.style.color=s;return t.style.color?s:null;
+}
+
+function formatarTexto(t){
+ var limpo=String(t||'')
+   .replace(/[\u00a0\u202f\u2007]/g,' ')
+   .replace(/[\u200b-\u200d\u2060\ufeff]/g,'')
+   .replace(/\r\n?/g,'\n')
+   .replace(/[ \t]+/g,' ')
+   .replace(/ ?\n ?/g,'\n')
+   .replace(/\n{3,}/g,'\n\n')
+   .trim();
+ return limpo.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/\n/g,'<br>');
+}
+function preencherTextos(d){
+ Object.keys(d||{}).forEach(function(k){
+   if(k==='whatsapp'||k.indexOf('mensagem')===0||k.indexOf('cor_')===0||k.indexOf('img_')===0||k.indexOf('_url')!==-1)return;
+   var el=document.querySelector('[data-key="'+k+'"]');
+   if(el){
+     var html=formatarTexto(d[k]);
+     if(el.innerHTML!==html)el.innerHTML=html;
+   }
+ });
+}
+
+function linkWhats(numero,msg){
+ return numero?'https://wa.me/'+numero+'?text='+encodeURIComponent(msg):'#';
+}
+function normalizarUrl(u,fallback){
+ var s=String(u||'').trim();
+ if(!s)return fallback;
+ if(/^https?:\/\//i.test(s))return s;
+ return 'https://'+s;
+}
+function definirHref(id,href){
+ var el=document.getElementById(id);
+ if(el && el.getAttribute('href')!==href)el.setAttribute('href',href);
+}
+
+var urlPresencialAtual = '#';
+
+function atualizarLinks(d){
+ var numero=String(d.whatsapp||'').replace(/\D/g,'');
+ var padrao=d.mensagem_whatsapp||'Olá, Kayse! Gostaria de agendar uma conversa.';
+ var hrefOnline=linkWhats(numero,d.mensagem_online||padrao);
+ var hrefPresencial=linkWhats(numero,d.mensagem_presencial||padrao);
+
+ definirHref('cardOnline',hrefOnline);
+ definirHref('cardPresencial',hrefPresencial);
+ definirHref('rodapeWhatsappLink',linkWhats(numero,padrao));
+ definirHref('rodapeOnlineLink',hrefOnline);
+
+ var instaUrl=normalizarUrl(d.rodape_instagram_url,'https://instagram.com/');
+ definirHref('rodapeInstagramLink',instaUrl);
+
+ var parceriasUrl=String(d.rodape_parcerias_url||'').trim()
+   ? normalizarUrl(d.rodape_parcerias_url,'#')
+   : linkWhats(numero,d.mensagem_parcerias||'Olá, Kayse! Gostaria de conversar sobre parcerias e projetos profissionais.');
+ definirHref('rodapeParceriasLink',parceriasUrl);
+
+ var mapsUrl=normalizarUrl(d.rodape_maps_url,'https://maps.google.com/?q=Belém,PA');
+ definirHref('rodapeMapsLink',mapsUrl);
+ urlPresencialAtual=hrefPresencial;
+
+ var clienteUrl=String(d.cliente_url||'').trim()
+   ? normalizarUrl(d.cliente_url,'#')
+   : linkWhats(numero,d.mensagem_cliente||'Olá, Kayse! Já sou cliente e gostaria de falar com você.');
+ definirHref('linkJaSouCliente',clienteUrl);
+
+ var queroMeTornarClienteUrl=String(d.quero_tornar_cliente_url||'').trim()
+   ? normalizarUrl(d.quero_tornar_cliente_url,'#')
+   : '#';
+ definirHref('linkQueroMeTornarCliente',queroMeTornarClienteUrl);
+}
+function aplicarCores(d){
+ Object.keys(MAPA_CORES).forEach(function(k){
+   var cor=resolverCor(d[k]);
+   if(cor && document.documentElement.style.getPropertyValue(MAPA_CORES[k])!==cor){
+     document.documentElement.style.setProperty(MAPA_CORES[k],cor);
+   }
+ });
+}
+
+var linhaPresencialEl = document.getElementById('rodapePresencialLinha');
+var linkMapsEl = document.getElementById('rodapeMapsLink');
+linkMapsEl.addEventListener('click', function(e){
+ e.stopPropagation();
+});
+linhaPresencialEl.addEventListener('click', function(){
+ if(urlPresencialAtual && urlPresencialAtual !== '#'){
+   window.open(urlPresencialAtual, '_blank', 'noopener');
+ }
+});
+linhaPresencialEl.addEventListener('keydown', function(e){
+ if(e.key === 'Enter' || e.key === ' '){
+   e.preventDefault();
+   if(urlPresencialAtual && urlPresencialAtual !== '#'){
+     window.open(urlPresencialAtual, '_blank', 'noopener');
+   }
+ }
+});
+
+document.querySelectorAll('.faq-gatilho').forEach(function(btn){
+ btn.addEventListener('click',function(){
+   var card=btn.closest('.faq-card');
+   if(!card)return;
+   var vaiAbrir=!card.classList.contains('aberto');
+   card.classList.toggle('aberto',vaiAbrir);
+   btn.setAttribute('aria-expanded',String(vaiAbrir));
+ });
+});
+
+var DURACAO_FOTO_MS = 5000;
+var fotosSobre = [];
+var indiceSobre = 0;
+var timerProgressoSobre = null;
+var rafProgressoSobre = null;
+var inicioCicloSobre = 0;
+var tempoRestanteSobre = DURACAO_FOTO_MS;
+var pausadoManualSobre = false;
+var segurandoFotoSobre = false;
+
+var ICONE_PAUSE_SVG = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+var ICONE_PLAY_SVG = '<polygon points="6,4 20,12 6,20"/>';
+
+function atualizarBotaoPausarSobre(){
+ var btn = document.getElementById('btnPausarSobre');
+ var icone = document.getElementById('iconePausarSobre');
+ var pausado = pausadoManualSobre || segurandoFotoSobre;
+ if(icone){
+   icone.innerHTML = pausado ? ICONE_PLAY_SVG : ICONE_PAUSE_SVG;
+ }
+ if(btn){
+   btn.setAttribute('aria-pressed', String(pausadoManualSobre));
+   btn.setAttribute('aria-label', pausadoManualSobre ? 'Retomar passagem automática' : 'Pausar passagem automática');
+ }
+}
+
+function pararTimersSobre(){
+ if(timerProgressoSobre){
+   clearTimeout(timerProgressoSobre);
+   timerProgressoSobre = null;
+ }
+ if(rafProgressoSobre){
+   cancelAnimationFrame(rafProgressoSobre);
+   rafProgressoSobre = null;
+ }
+}
+
+function pausarCicloSobre(resetarProgresso){
+ pararTimersSobre();
+ if(fotosSobre.length > 1 && inicioCicloSobre > 0 && !resetarProgresso){
+   var decorrido = performance.now() - inicioCicloSobre;
+   tempoRestanteSobre = Math.max(tempoRestanteSobre - decorrido, 0);
+ }
+ if(resetarProgresso){
+   tempoRestanteSobre = DURACAO_FOTO_MS;
+   var barra = document.getElementById('barraProgressoSobre');
+   if(barra) barra.style.width = '0%';
+ }
+ atualizarBotaoPausarSobre();
+}
+
+function atualizarBarraSobre(){
+ var barra = document.getElementById('barraProgressoSobre');
+ if(!barra || fotosSobre.length <= 1) return;
+ var decorrido = performance.now() - inicioCicloSobre;
+ var tempoJaPassado = DURACAO_FOTO_MS - tempoRestanteSobre + decorrido;
+ var pct = Math.min(Math.max((tempoJaPassado / DURACAO_FOTO_MS) * 100, 0), 100);
+ barra.style.width = pct.toFixed(2) + '%';
+ if(pct < 100 && !pausadoManualSobre && !segurandoFotoSobre){
+   rafProgressoSobre = requestAnimationFrame(atualizarBarraSobre);
+ }
+}
+
+function iniciarCicloSobre(resetar){
+ pararTimersSobre();
+ if(resetar){
+   tempoRestanteSobre = DURACAO_FOTO_MS;
+   var barra = document.getElementById('barraProgressoSobre');
+   if(barra) barra.style.width = '0%';
+ }
+ atualizarBotaoPausarSobre();
+ if(fotosSobre.length <= 1 || pausadoManualSobre || segurandoFotoSobre) return;
+
+ if(tempoRestanteSobre <= 0){
+   tempoRestanteSobre = DURACAO_FOTO_MS;
+ }
+ inicioCicloSobre = performance.now();
+ rafProgressoSobre = requestAnimationFrame(atualizarBarraSobre);
+ timerProgressoSobre = setTimeout(function(){
+   tempoRestanteSobre = DURACAO_FOTO_MS;
+   mudarFotoSobre(1, false);
+ }, tempoRestanteSobre);
+}
+
+function renderizarFotoSobre(reiniciarTimer){
+ var galeria = document.getElementById('sobreGaleria');
+ var img = document.getElementById('fotoSobre');
+ var indBox = document.getElementById('indicadoresSobre');
+
+ if(!fotosSobre.length){
+   pausadoManualSobre = false;
+   segurandoFotoSobre = false;
+   pararTimersSobre();
+   var barra = document.getElementById('barraProgressoSobre');
+   if(barra) barra.style.width = '0%';
+   galeria.classList.remove('visivel','multiplo');
+   img.removeAttribute('src');
+   indBox.innerHTML = '';
+   return;
+ }
+
+ indiceSobre = ((indiceSobre % fotosSobre.length) + fotosSobre.length) % fotosSobre.length;
+ var alvoSrc = fotosSobre[indiceSobre].url;
+ if(img.getAttribute('src') !== alvoSrc){
+   img.src = alvoSrc;
+ }
+ galeria.classList.add('visivel');
+ galeria.classList.toggle('multiplo', fotosSobre.length > 1);
+
+ indBox.innerHTML = fotosSobre.map(function(_, idx){
+   return '<span class="indicador' + (idx === indiceSobre ? ' ativo' : '') + '"></span>';
+ }).join('');
+
+ if(reiniciarTimer !== false){
+   iniciarCicloSobre(true);
+ }
+}
+
+function mudarFotoSobre(passo, reativarAuto){
+ if(fotosSobre.length <= 1) return;
+ if(reativarAuto){
+   pausadoManualSobre = false;
+   segurandoFotoSobre = false;
+ }
+ indiceSobre += passo;
+ renderizarFotoSobre(true);
+}
+
+document.getElementById('btnPausarSobre').addEventListener('click', function(e){
+ e.stopPropagation();
+ if(fotosSobre.length <= 1) return;
+ pausadoManualSobre = !pausadoManualSobre;
+ if(pausadoManualSobre){
+   pausarCicloSobre(false);
+ } else if(!segurandoFotoSobre){
+   iniciarCicloSobre(false);
+ }
+});
+
+document.getElementById('btnFotoAnterior').addEventListener('click', function(e){
+ e.stopPropagation();
+ mudarFotoSobre(-1, true);
+});
+document.getElementById('btnFotoProxima').addEventListener('click', function(e){
+ e.stopPropagation();
+ mudarFotoSobre(1, true);
+});
+
+var carrosselEl = document.getElementById('carrosselSobre');
+carrosselEl.addEventListener('pointerdown', function(){
+ if(fotosSobre.length <= 1) return;
+ segurandoFotoSobre = true;
+ pausarCicloSobre(false);
+});
+function liberarSegurarFotoSobre(){
+ if(!segurandoFotoSobre) return;
+ segurandoFotoSobre = false;
+ if(!pausadoManualSobre){
+   iniciarCicloSobre(false);
+ } else {
+   atualizarBotaoPausarSobre();
+ }
+}
+carrosselEl.addEventListener('pointerup', liberarSegurarFotoSobre);
+carrosselEl.addEventListener('pointerleave', liberarSegurarFotoSobre);
+carrosselEl.addEventListener('pointercancel', liberarSegurarFotoSobre);
+
+carrosselEl.addEventListener('keydown', function(e){
+ if(e.key === 'ArrowLeft') mudarFotoSobre(-1, true);
+ if(e.key === 'ArrowRight') mudarFotoSobre(1, true);
+});
+
+var imgSobreEl = document.getElementById('fotoSobre');
+function ajustarProporcaoSobre(){
+ if(imgSobreEl.naturalWidth && imgSobreEl.naturalHeight){
+   carrosselEl.style.aspectRatio = imgSobreEl.naturalWidth + ' / ' + imgSobreEl.naturalHeight;
+ }
+}
+imgSobreEl.addEventListener('load', ajustarProporcaoSobre);
+
+var assinaturaImagensAtual = '';
+
+function aplicarImagens(imagens){
+ var logoUrl = (imagens && imagens.logo) ? imagens.logo : '';
+ var capaUrl = (imagens && imagens.carrossel && imagens.carrossel.url) ? imagens.carrossel.url : '';
+ var sobreArr = (imagens && Array.isArray(imagens.sobre))
+   ? imagens.sobre.filter(function(item){ return item && item.url; })
+   : [];
+
+ var assinatura = JSON.stringify({
+   logo: logoUrl,
+   capa: capaUrl,
+   sobre: sobreArr.map(function(i){ return i.url; })
+ });
+ if(assinatura === assinaturaImagensAtual) return;
+ assinaturaImagensAtual = assinatura;
+
+ var logoEl = document.getElementById('logoTopo');
+ if(logoUrl){
+   if(logoEl.getAttribute('src') !== logoUrl) logoEl.src = logoUrl;
+ } else {
+   logoEl.removeAttribute('src');
+ }
+
+ var bgEl = document.getElementById('bg');
+ var novaBg = capaUrl ? 'url("' + capaUrl + '")' : 'none';
+ if(bgEl.style.backgroundImage !== novaBg){
+   bgEl.style.backgroundImage = novaBg;
+ }
+
+ fotosSobre = sobreArr;
+ indiceSobre = 0;
+ pausadoManualSobre = false;
+ segurandoFotoSobre = false;
+ renderizarFotoSobre(true);
+}
+
+var assinaturaDadosAtual = '';
+var sincronizandoAgora = false;
+var INTERVALO_SYNC_MS = 10000;
+
+function salvarCacheLocal(estado){
+ try {
+   if(window.localStorage && estado){
+     localStorage.setItem(CHAVE_CACHE_LOCAL, JSON.stringify(estado));
+   }
+ } catch(e){}
+}
+
+function lerCacheLocal(){
+ try {
+   if(window.localStorage){
+     var bruto = localStorage.getItem(CHAVE_CACHE_LOCAL);
+     return bruto ? JSON.parse(bruto) : null;
+   }
+ } catch(e){}
+ return null;
+}
+
+function montarUrlJson(){
+ var base = String(URL_WEB_APP_GS || '').trim();
+ if(!base || base.indexOf('COLE_AQUI_') === 0) return '';
+ var sep = base.indexOf('?') === -1 ? '?' : '&';
+ return base + sep + 'modo=json&_ts=' + Date.now();
+}
+
+function aplicarEstado(estado){
+ if(!estado) return;
+ var d = estado.dados || {};
+ var novoHash = JSON.stringify(d);
+ if(novoHash !== assinaturaDadosAtual){
+   assinaturaDadosAtual = novoHash;
+   preencherTextos(d);
+   aplicarCores(d);
+   atualizarLinks(d);
+   if(d.hero_assinatura && document.title !== d.hero_assinatura){
+     document.title = d.hero_assinatura;
+   }
+ }
+ aplicarImagens(estado.imagens);
+ salvarCacheLocal(estado);
+}
+
+function sincronizarPlanilha(){
+ if(sincronizandoAgora) return;
+ if(typeof google !== 'undefined' && google.script && google.script.run){
+   sincronizandoAgora = true;
+   google.script.run
+     .withSuccessHandler(function(estado){
+       sincronizandoAgora = false;
+       aplicarEstado(estado);
+     })
+     .withFailureHandler(function(e){
+       sincronizandoAgora = false;
+       console.error('Erro ao sincronizar com a planilha:', e);
+     })
+     .obterEstadoSite();
+   return;
+ }
+
+ var endpoint = montarUrlJson();
+ if(!endpoint) return;
+ sincronizandoAgora = true;
+ fetch(endpoint, { cache: 'no-store' })
+   .then(function(res){
+     if(!res.ok) throw new Error('HTTP ' + res.status);
+     return res.json();
+   })
+   .then(function(payload){
+     sincronizandoAgora = false;
+     if(payload && payload.ok){
+       aplicarEstado({ dados: payload.dados, imagens: payload.imagens });
+     }
+   })
+   .catch(function(e){
+     sincronizandoAgora = false;
+     console.error('Erro ao sincronizar JSON com a planilha:', e);
+   });
+}
+
+var menuBtn=document.getElementById('menuBtn'), menu=document.getElementById('menu');
+var btnNestaPagina=document.getElementById('btnNestaPagina'), sublinksPagina=document.getElementById('sublinksPagina');
+
+function toggleSublinksPagina(force){
+ var abrir=force!==undefined?force:!sublinksPagina.classList.contains('aberto');
+ sublinksPagina.classList.toggle('aberto',abrir);
+ btnNestaPagina.setAttribute('aria-expanded',String(abrir));
+}
+
+function toggleMenu(force){
+ var abrir=force!==undefined?force:!menu.classList.contains('aberto');
+ menu.classList.toggle('aberto',abrir);
+ menuBtn.setAttribute('aria-expanded',String(abrir));
+ if(!abrir) toggleSublinksPagina(false);
+}
+
+menuBtn.addEventListener('click',function(){toggleMenu()});
+btnNestaPagina.addEventListener('click',function(){toggleSublinksPagina()});
+sublinksPagina.querySelectorAll('a').forEach(function(a){
+ a.addEventListener('click',function(){toggleMenu(false)});
+});
+document.getElementById('linkJaSouCliente').addEventListener('click',function(){
+ toggleMenu(false);
+});
+document.getElementById('linkQueroMeTornarCliente').addEventListener('click',function(e){
+ var href = this.getAttribute('href');
+ if(!href || href === '#'){
+   e.preventDefault();
+ }
+ toggleMenu(false);
+});
+
+var bg=document.getElementById('bg'),hero=document.getElementById('hero'),
+ fl=document.getElementById('flutuante'),topo=document.getElementById('topo');
+function onScroll(){
+ var y=window.scrollY,h=hero.offsetHeight-window.innerHeight;
+ var p=h>0?Math.min(Math.max(y/h,0),1):0;
+ bg.style.transform='translateY('+(-p*.12*window.innerHeight*2)+'px) scale('+(1+p*.08)+')';
+ fl.style.opacity=p>.85?Math.max(0,1-(p-.85)/.15):1;
+ topo.classList.toggle('min',y>60);
+ topo.classList.toggle('escuro',y>hero.offsetHeight-80);
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.addEventListener('visibilitychange', function(){
+ if(!document.hidden){
+   sincronizarPlanilha();
+ }
+});
+
+window.addEventListener('load',function(){
+ var cacheInicial = lerCacheLocal();
+ if(cacheInicial) aplicarEstado(cacheInicial);
+ sincronizarPlanilha();
+ setInterval(function(){
+   if(!document.hidden){
+     sincronizarPlanilha();
+   }
+ }, INTERVALO_SYNC_MS);
+});
+</script>
+</body>
+</html>
